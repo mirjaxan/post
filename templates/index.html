@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elegant Shop</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<header>
+  <h1>E•SHOP</h1>
+  <nav>
+    <a href="{% url 'product_list' %}">Home</a>
+    <a href="#">Collection</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Minimal. Elegant. Premium.</h2>
+  <p>Chiroyli dizayn — sifatli mahsulotlar</p>
+</section>
+
+<div class="container">
+  <div class="products">
+
+    {% for product in products %}
+    <div class="card-wrapper">
+   
+      <div class="card">
+        <div class="img-box">
+          <img src="{{ product.image.url }}" alt="{{ product.title }}">
+        </div>
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.description|truncatewords:12 }}</p>
+        <div class="bottom">
+          
+          <div style="display: flex;
+          flex-direction: column;
+          " class="price">
+            
+            
+            {% if product.discount > 0 %}
+            <span style="color: red;
+            text-decoration: line-through;
+            
+            ">{{ product.discount_price }} so'm</span>
+              <span class="old-price">{{ product.price }} so'm</span>
+              {% else %}
+              <span class="old-price">{{ product.price }} so'm</span>
+
+            {% endif %}
+          </div>
+          <a href="{% url 'product_detail' product.slug %}" class="btn">Batafsil</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p>Hozircha mahsulotlar mavjud emas.</p>
+    {% endfor %}
+
+  </div>
+</div>
+
+<footer>
+  © 2025 Elegant Shop — Minimal Design
+</footer>
+
+</body>
+</html>

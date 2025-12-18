@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ product.title }} — SERN SHOP</title>
+  <link rel="stylesheet" href="{% static 'detail.css' %}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .detail-card {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      padding: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .image-box { position: relative; }
+    .image-box img { width: 100%; border-radius: 20px; }
+    .badge {
+      position: absolute; top: 15px; left: 15px;
+      background: red; color: #fff;
+      padding: 5px 10px; border-radius: 12px;
+      font-size: 14px; font-weight: 700;
+    }
+
+    .info h1 { font-size: 32px; margin-bottom: 20px; }
+    .info p { color: #555; line-height: 1.7; margin-bottom: 20px; }
+    .price { font-size: 26px; font-weight: 700; margin-bottom: 20px; }
+    .old-price { text-decoration: line-through; color: #999; margin-left: 10px; font-weight: 400; }
+
+    .order-form { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+    .order-form input, .order-form textarea, .order-form select {
+      padding: 12px; border-radius: 12px; border: 1px solid #ccc; font-size: 16px; outline: none;
+    }
+    .order-form textarea { resize: none; }
+
+    .btn {
+      padding: 14px 28px;
+      background: #111; color: #fff;
+      border: none; border-radius: 15px;
+      cursor: pointer; transition: .3s;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    .extra { color: #777; font-size: 14px; line-height: 1.6; }
+
+    @media(max-width: 900px){
+      .detail-card { grid-template-columns: 1fr; gap: 30px; padding: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="detail-card">
+
+  <div class="image-box">
+    <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    {% if product.discount > 0 %}
+      <div class="badge">-{{ product.discount }}%</div>
+    {% endif %}
+  </div>
+
+  <div class="info">
+    <h1>{{ product.title }}</h1>
+    <p>{{ product.description }}</p>
+
+    <div class="price">
+      {{ product.discount_price }} so'm
+      {% if product.discount > 0 %}
+        <span class="old-price">{{ product.price }} so'm</span>
+      {% endif %}
+    </div>
+
+    <!-- Buyurtma form -->
+    <form method="POST" class="order-form">
+      {% csrf_token %}
+      {{ order_form.as_p }}
+      <button type="submit" class="btn">Sotib olish</button>
+    </form>
+
+    <div class="extra">
+      ✔ Bepul yetkazib berish<br>
+      ✔ 7 kun ichida qaytarish<br>
+      ✔ Premium qadoqlash
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
+  
